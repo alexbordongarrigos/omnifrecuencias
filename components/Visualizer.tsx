@@ -9,7 +9,7 @@ export interface VisualizerSource {
 interface VisualizerProps {
   // Support single source (legacy/simple) or multiple sources (master)
   analyser?: AnalyserNode | undefined | null;
-  sources?: VisualizerSource[]; 
+  sources?: VisualizerSource[];
   width?: string;
   height?: number;
   color?: string; // Default color if not specified in source
@@ -19,11 +19,11 @@ interface VisualizerProps {
   perspective3D?: boolean;
 }
 
-const Visualizer: React.FC<VisualizerProps> = ({ 
-  analyser, 
+const Visualizer: React.FC<VisualizerProps> = ({
+  analyser,
   sources,
-  width = '100%', 
-  height = 100, 
+  width = '100%',
+  height = 100,
   color = '#38bdf8',
   type = 'line',
   transparentBg = false,
@@ -190,8 +190,8 @@ const Visualizer: React.FC<VisualizerProps> = ({
               h / 2 +
               (Math.sin(u * Math.PI * 2 * cycles + phase * (1 + l * 0.25)) * 0.6 +
                 Math.sin(u * Math.PI * 2 * cycles * 1.618 - phase * 0.7) * 0.4) *
-                (h * 0.34) *
-                envelope +
+              (h * 0.34) *
+              envelope +
               (l - 1) * 4;
             const x = u * w;
             if (i === 0) canvasCtx.moveTo(x, y);
@@ -216,8 +216,8 @@ const Visualizer: React.FC<VisualizerProps> = ({
       className={`w-full relative ${transparentBg ? 'bg-transparent' : ''}`}
       style={{ width, height }}
     >
-      <canvas 
-        ref={canvasRef} 
+      <canvas
+        ref={canvasRef}
         className="block w-full h-full bg-transparent"
       />
     </div>

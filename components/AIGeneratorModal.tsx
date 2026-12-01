@@ -235,36 +235,36 @@ export const AIGeneratorModal: React.FC<Props> = ({
       const freshCtx: CronosFullContext =
         fs
           ? await gatherCronosFullContext({
-              user: fs.user,
-              brains: fs.brains,
-              selectedBrain: fs.selectedBrain,
-              root: fs.root,
-              activeOscillators: audio?.oscillators || [],
-              isPlaying: Boolean(audio?.isPlaying),
-              masterVolume: audio?.masterVolume ?? 1.0,
-              activeVizTab: resolvedVizTab,
-              activeSourceLabel: fs.activeSourceNode
-                ? `${fs.activeSourceNode.folderPath} / ${fs.activeSourceNode.name}`
-                : null,
-            })
+            user: fs.user,
+            brains: fs.brains,
+            selectedBrain: fs.selectedBrain,
+            root: fs.root,
+            activeOscillators: audio?.oscillators || [],
+            isPlaying: Boolean(audio?.isPlaying),
+            masterVolume: audio?.masterVolume ?? 1.0,
+            activeVizTab: resolvedVizTab,
+            activeSourceLabel: fs.activeSourceNode
+              ? `${fs.activeSourceNode.folderPath} / ${fs.activeSourceNode.name}`
+              : null,
+          })
           : contextSnapshot || {
-              user: null,
-              selectedBrain: null,
-              brains: [],
-              treeStats: { folders: 0, files: 0 },
-              savedItemsSummary: [],
-              activeOscillators: audio?.oscillators || [],
-              isPlaying: Boolean(audio?.isPlaying),
-              masterVolume: audio?.masterVolume ?? 1.0,
-              activeVizTab: resolvedVizTab,
-              activeSourceLabel: null,
-              communityCount: 0,
-              communitySample: [],
-              liveSessionsCount: 0,
-              liveSessionsSample: [],
-              installedLibraryTools: [],
-              audiomorphicUrl: AUDIOMORPHIC_WEB_URL,
-            };
+            user: null,
+            selectedBrain: null,
+            brains: [],
+            treeStats: { folders: 0, files: 0 },
+            savedItemsSummary: [],
+            activeOscillators: audio?.oscillators || [],
+            isPlaying: Boolean(audio?.isPlaying),
+            masterVolume: audio?.masterVolume ?? 1.0,
+            activeVizTab: resolvedVizTab,
+            activeSourceLabel: null,
+            communityCount: 0,
+            communitySample: [],
+            liveSessionsCount: 0,
+            liveSessionsSample: [],
+            installedLibraryTools: [],
+            audiomorphicUrl: AUDIOMORPHIC_WEB_URL,
+          };
 
       setContextSnapshot(freshCtx);
 
@@ -359,11 +359,10 @@ export const AIGeneratorModal: React.FC<Props> = ({
               role="switch"
               aria-checked={settings.protomoleculeEnabled}
               onClick={() => updateSettings({ protomoleculeEnabled: !settings.protomoleculeEnabled })}
-              className={`px-2.5 py-1 sm:py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all ${
-                settings.protomoleculeEnabled
-                  ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
-                  : 'bg-white/5 border-white/15 text-slate-400 hover:text-white'
-              }`}
+              className={`px-2.5 py-1 sm:py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all ${settings.protomoleculeEnabled
+                ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                : 'bg-white/5 border-white/15 text-slate-400 hover:text-white'
+                }`}
               title="Activar / desactivar visualización 4D de Protomolécula StarSeed"
             >
               <Icon name="Atom" size={12} />
@@ -376,11 +375,10 @@ export const AIGeneratorModal: React.FC<Props> = ({
               role="switch"
               aria-checked={settings.liveControlEnabled}
               onClick={() => updateSettings({ liveControlEnabled: !settings.liveControlEnabled })}
-              className={`px-2.5 py-1 sm:py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all ${
-                settings.liveControlEnabled
-                  ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
-                  : 'bg-white/5 border-white/15 text-slate-400 hover:text-white'
-              }`}
+              className={`px-2.5 py-1 sm:py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all ${settings.liveControlEnabled
+                ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.2)]'
+                : 'bg-white/5 border-white/15 text-slate-400 hover:text-white'
+                }`}
               title="Permitir que Cronos module el sonido y visualizadores en tiempo real sin cortes"
             >
               <Icon name="Radio" size={12} />
@@ -393,11 +391,10 @@ export const AIGeneratorModal: React.FC<Props> = ({
               role="switch"
               aria-checked={settings.webResearchEnabled}
               onClick={() => updateSettings({ webResearchEnabled: !settings.webResearchEnabled })}
-              className={`px-2.5 py-1 sm:py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all ${
-                settings.webResearchEnabled
-                  ? 'bg-indigo-500/20 border-indigo-400/50 text-indigo-200'
-                  : 'bg-white/5 border-white/15 text-slate-400 hover:text-white'
-              }`}
+              className={`px-2.5 py-1 sm:py-1.5 rounded-xl border text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all ${settings.webResearchEnabled
+                ? 'bg-indigo-500/20 border-indigo-400/50 text-indigo-200'
+                : 'bg-white/5 border-white/15 text-slate-400 hover:text-white'
+                }`}
               title="Consultar artículos OpenAlex, EuropePMC, Wiki, Noticias y Biblioteca StarSeed"
             >
               <Icon name="Globe" size={12} />
@@ -411,11 +408,10 @@ export const AIGeneratorModal: React.FC<Props> = ({
               type="button"
               onClick={() => setShowSettingsDrawer((v) => !v)}
               aria-label="Ajustes de Capas Astraura"
-              className={`p-1.5 sm:p-2 rounded-xl border cursor-pointer transition-colors ${
-                showSettingsDrawer
-                  ? 'bg-purple-500/25 border-purple-400/50 text-purple-100'
-                  : 'bg-white/5 border-white/10 text-slate-300 hover:text-white'
-              }`}
+              className={`p-1.5 sm:p-2 rounded-xl border cursor-pointer transition-colors ${showSettingsDrawer
+                ? 'bg-purple-500/25 border-purple-400/50 text-purple-100'
+                : 'bg-white/5 border-white/10 text-slate-300 hover:text-white'
+                }`}
             >
               <Icon name="Sliders" size={15} />
             </button>
@@ -473,11 +469,10 @@ export const AIGeneratorModal: React.FC<Props> = ({
                       })
                     }
                     title={layer.hint}
-                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                      active
-                        ? 'bg-cyan-500/15 border-cyan-400/40 text-white'
-                        : 'bg-black/40 border-white/10 text-slate-500'
-                    }`}
+                    className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${active
+                      ? 'bg-cyan-500/15 border-cyan-400/40 text-white'
+                      : 'bg-black/40 border-white/10 text-slate-500'
+                      }`}
                   >
                     <div className="text-[11px] font-bold flex items-center justify-between">
                       <span>{layer.label}</span>
@@ -631,11 +626,10 @@ export const AIGeneratorModal: React.FC<Props> = ({
                   className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[94%] sm:max-w-[88%] rounded-2xl p-3 sm:p-4 border text-xs sm:text-sm space-y-2.5 ${
-                      msg.role === 'user'
-                        ? 'bg-cyan-950/55 border-cyan-400/40 text-cyan-50'
-                        : 'bg-black/60 border-white/12 text-slate-200'
-                    }`}
+                    className={`max-w-[94%] sm:max-w-[88%] rounded-2xl p-3 sm:p-4 border text-xs sm:text-sm space-y-2.5 ${msg.role === 'user'
+                      ? 'bg-cyan-950/55 border-cyan-400/40 text-cyan-50'
+                      : 'bg-black/60 border-white/12 text-slate-200'
+                      }`}
                   >
                     {msg.role === 'assistant' && msg.response && (
                       <div className="flex flex-wrap items-center gap-1.5 pb-1.5 border-b border-white/10">

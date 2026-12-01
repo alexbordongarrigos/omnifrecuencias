@@ -118,10 +118,10 @@ export const computeOscillatorsSignature = (oscillators: Partial<OscillatorState
     n: (o.name || '').trim(),
     tr: o.transition?.enabled
       ? {
-          s: Number(o.transition.start?.frequency || 0),
-          e: Number(o.transition.end?.frequency || 0),
-          d: Number(o.transition.duration || 0),
-        }
+        s: Number(o.transition.start?.frequency || 0),
+        e: Number(o.transition.end?.frequency || 0),
+        d: Number(o.transition.duration || 0),
+      }
       : null,
   }));
   return fnv1aHex(JSON.stringify(normalized));
@@ -387,7 +387,7 @@ const activateBrainInStore = async (user: StarseedUser, brain: StarseedBrain) =>
     ...promptState,
   });
 
-  persistBrainSelection(user, brain.id).catch(() => {});
+  persistBrainSelection(user, brain.id).catch(() => { });
 
   setupRealtimeForBrain(user, brain);
 
@@ -428,8 +428,8 @@ const activateBrainInStore = async (user: StarseedUser, brain: StarseedBrain) =>
       syncMessage: !writable
         ? `Acceso de solo lectura a "${brain.name}"`
         : cachedAccountRoot
-        ? `Biblioteca cargada en "${brain.name}"`
-        : `Cerebro "${brain.name}" abierto vacío y listo`,
+          ? `Biblioteca cargada en "${brain.name}"`
+          : `Cerebro "${brain.name}" abierto vacío y listo`,
       lastSyncedAt: Date.now(),
     });
   }
@@ -799,11 +799,11 @@ export const useFileSystem = () => {
           name: updates.name !== undefined && updates.name.trim() ? updates.name.trim() : node.name,
           content: updates.content
             ? {
-                ...(node.content || {}),
-                ...updates.content,
-                oscillators: normalizeOscillators(updates.content.oscillators || node.content?.oscillators || []),
-                updatedAt: Date.now(),
-              }
+              ...(node.content || {}),
+              ...updates.content,
+              oscillators: normalizeOscillators(updates.content.oscillators || node.content?.oscillators || []),
+              updatedAt: Date.now(),
+            }
             : node.content,
         };
         updatedNodeSnapshot = nextNode;
