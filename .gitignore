@@ -25,7 +25,6 @@ dist-ssr
 .vercel
 
 # Build outputs
-android
 dist_electron
 apps_finales
 

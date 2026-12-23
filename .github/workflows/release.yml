@@ -1,0 +1,84 @@
+name: Compilar versiones
+
+on:
+  push:
+    tags: ['v*']
+    branches: ['release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  escritorio:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, args: --mac, app: dist_electron/mac-universal/OmniFrequency.app/Contents/MacOS/OmniFrequency }
+          - { os: windows-latest, args: --win, app: dist_electron/win-unpacked/OmniFrequency.exe }
+          - { os: ubuntu-latest, args: --linux, app: dist_electron/linux-unpacked/omni-frecuencias-holograficas }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Probar la app empaquetada
+        shell: bash
+        run: |
+          npm install --no-save playwright-core
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a node scripts/probar-escritorio.mjs "${{ matrix.app }}"; else node scripts/probar-escritorio.mjs "${{ matrix.app }}"; fi
+      - name: Nombre estable para Linux x64
+        if: runner.os == 'Linux'
+        run: cp dist_electron/OmniFrequency-x86_64.AppImage dist_electron/OmniFrequency.AppImage
+      - name: Arquitecturas del Mac
+        if: runner.os == 'macOS'
+        run: lipo -archs "${{ matrix.app }}" && codesign --verify --deep --strict dist_electron/mac-universal/OmniFrequency.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ runner.os }}
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            dist_electron/*.dmg
+            dist_electron/*.zip
+            dist_electron/*.exe
+            dist_electron/*.AppImage
+            dist_electron/*.deb
+            dist_electron/latest*.yml
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew && cd android && ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-sin-firmar
+          if-no-files-found: error
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+
+  borrador:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [escritorio, android]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: archivos }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd archivos
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --title "Omnifrecuencias $GITHUB_REF_NAME" --generate-notes macOS/* Windows/* Linux/*

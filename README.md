@@ -27,18 +27,18 @@ Funciona en el navegador sin instalar nada, se instala como app y forma parte de
 
 ## Descargas
 
-Versión actual: **v2.1.0** (16 de noviembre de 2026). Usa siempre **[la última versión](https://github.com/alexbordongarrigos/omnifrecuencias/releases/latest)** para no quedarte con un enlace viejo. Dentro de la app, el botón **Instalar Apps SO** detecta tu sistema y te ofrece el archivo adecuado.
+Versión actual: **v2.2.0** (22 de diciembre de 2026). Usa siempre **[la última versión](https://github.com/alexbordongarrigos/omnifrecuencias/releases/latest)** para no quedarte con un enlace viejo. Dentro de la app, el botón **Instalar Apps SO** detecta tu sistema y te ofrece el archivo adecuado.
 
 | Sistema | Archivo | Tamaño | Cómo instalar |
 |---|---|---|---|
-| macOS (Apple Silicon) | [`OmniFrequency.dmg`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.1.0/OmniFrequency.dmg) | 120,7 MB | Abre el `.dmg` y arrastra OmniFrequency a Aplicaciones. |
-| macOS (Apple Silicon, zip) | [`OmniFrequency-mac.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.1.0/OmniFrequency-mac.zip) | 116,9 MB | Descomprime y mueve la app a Aplicaciones. |
-| Windows 10/11 | [`OmniFrequency-Setup.exe`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.1.0/OmniFrequency-Setup.exe) | 105,5 MB | Ejecuta el instalador y sigue los pasos. |
-| Windows (portátil) | [`OmniFrequency-Windows.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.1.0/OmniFrequency-Windows.zip) | 148,1 MB | Descomprime y abre la app, sin instalar. |
-| Linux (ARM64) | [`OmniFrequency.AppImage`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.1.0/OmniFrequency.AppImage) | 127,6 MB | `chmod +x OmniFrequency.AppImage` y ábrelo. |
-| Android | [`OmniFrequency.apk`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.1.0/OmniFrequency.apk) | 5,9 MB | Abre el APK y permite «instalar apps desconocidas» si te lo pide. |
+| macOS (Apple Silicon e Intel) | [`OmniFrequency.dmg`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency.dmg) | 120,7 MB | Abre el `.dmg` y arrastra OmniFrequency a Aplicaciones. |
+| macOS (zip) | [`OmniFrequency-mac.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency-mac.zip) | 116,9 MB | Descomprime y mueve la app a Aplicaciones. |
+| Windows 10/11 | [`OmniFrequency-Setup.exe`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency-Setup.exe) | 105,5 MB | Ejecuta el instalador y sigue los pasos. |
+| Windows (portátil) | [`OmniFrequency-Windows.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency-Windows.zip) | 148,1 MB | Descomprime y abre la app, sin instalar. |
+| Linux (x64) | [`OmniFrequency.AppImage`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency.AppImage) | 127,6 MB | `chmod +x OmniFrequency.AppImage` y ábrelo. |
+| Android | [`OmniFrequency.apk`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency.apk) | 5,9 MB | Abre el APK y permite «instalar apps desconocidas» si te lo pide. |
 | iPhone / iPad | App web instalable | — | En Safari: **Compartir → Añadir a pantalla de inicio**. |
-| Mac Intel, Linux x64 u otros | [omnifrecuencias.vercel.app](https://omnifrecuencias.vercel.app) | — | Sin instalar nada; funciona también sin conexión una vez cargada. |
+| Cualquier navegador | [omnifrecuencias.vercel.app](https://omnifrecuencias.vercel.app) | — | Sin instalar nada; funciona también sin conexión una vez cargada. |
 
 **Primera apertura en escritorio.** Los binarios no están firmados por Apple ni Microsoft: en macOS haz clic derecho → **Abrir**; en Windows, **Más información → Ejecutar de todas formas**. Las apps de escritorio buscan actualizaciones al arrancar y te avisan cuando hay una nueva.
 
@@ -93,7 +93,9 @@ Variables de entorno (en `.env.local`, que git ignora): `VITE_SUPABASE_URL` y `V
 | `npm run electron:dev` | Abre la app de escritorio contra `npm run dev` |
 | `npm run electron:build` | Compila y empaqueta la app de escritorio en `dist_electron/` |
 
-**Android.** La carpeta `android/` no se versiona. La primera vez: `npm run build && npx cap add android`; después, `npx cap sync android` y `npx cap open android` para compilar en Android Studio.
+**Android.** El proyecto nativo está en `android/`. Para compilarlo: `npm run build && npx cap sync android` y ábrelo con `npx cap open android`.
+
+**Publicar una versión.** Sube una etiqueta `vX.Y.Z`: GitHub Actions compila macOS, Windows, Linux y Android, prueba que cada app de escritorio abre y deja un borrador de versión. El APK sale sin firmar y se firma antes de publicar.
 
 ## Estructura del proyecto
 

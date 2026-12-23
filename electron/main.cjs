@@ -42,8 +42,10 @@ app.whenReady().then(() => {
   const win = createWindow();
 
   // Set up auto updater
-  if (!isDev) {
-    autoUpdater.checkForUpdatesAndNotify();
+  // Sin firma de Apple, macOS no permite instalar la actualización sola: allí la app avisa y enlaza la descarga.
+  if (!isDev && process.platform !== 'darwin') {
+    autoUpdater.on('error', (err) => console.warn('[AutoUpdate]', err && err.message));
+    autoUpdater.checkForUpdatesAndNotify().catch(() => {});
 
     autoUpdater.on('update-available', () => {
       dialog.showMessageBox(win, {

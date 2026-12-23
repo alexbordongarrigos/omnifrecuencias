@@ -12,7 +12,7 @@ export interface AppReleaseInfo {
   htmlUrl: string;
 }
 
-export const CURRENT_APP_VERSION = '2.1.0';
+export const CURRENT_APP_VERSION = '2.2.0';
 const GITHUB_REPO = 'alexbordongarrigos/omnifrecuencias';
 
 class AutoUpdateService {
@@ -78,21 +78,22 @@ class AutoUpdateService {
   private getPlatformAssetUrl(assets: any[]): string {
     const userAgent = (typeof window !== 'undefined' ? window.navigator.userAgent : '').toLowerCase();
     
-    if (userAgent.includes('android')) {
-      const apk = assets.find(a => a.name.endsWith('.apk'));
-      if (apk) return apk.browser_download_url;
-    } else if (userAgent.includes('win')) {
-      const exe = assets.find(a => a.name.endsWith('.exe'));
-      if (exe) return exe.browser_download_url;
-    } else if (userAgent.includes('mac') && !userAgent.includes('iphone') && !userAgent.includes('ipad')) {
-      const dmg = assets.find(a => a.name.endsWith('.dmg'));
-      if (dmg) return dmg.browser_download_url;
-    } else if (userAgent.includes('linux')) {
-      const appImage = assets.find(a => a.name.endsWith('.AppImage') || a.name.endsWith('.deb'));
-      if (appImage) return appImage.browser_download_url;
+    // Nombres estables de cada release. OmniFrequency.dmg es universal (Apple Silicon e Intel) y
+    // OmniFrequency.AppImage es x64; Linux ARM tiene su propio archivo.
+    const isArm = /aarch64|arm64/.test(userAgent);
+    let preferred: string[] = [];
+    if (userAgent.includes('android')) preferred = ['OmniFrequency.apk'];
+    else if (/iphone|ipad/.test(userAgent)) preferred = [];
+    else if (userAgent.includes('win')) preferred = ['OmniFrequency-Setup.exe'];
+    else if (userAgent.includes('mac')) preferred = ['OmniFrequency.dmg'];
+    else if (userAgent.includes('linux')) preferred = isArm ? ['OmniFrequency-arm64.AppImage'] : ['OmniFrequency.AppImage'];
+
+    for (const name of preferred) {
+      const asset = assets.find(a => a.name === name);
+      if (asset) return asset.browser_download_url;
     }
-    
-    return assets[0]?.browser_download_url || `https://github.com/${GITHUB_REPO}/releases/latest`;
+
+    return `https://github.com/${GITHUB_REPO}/releases/latest`;
   }
 
   /**

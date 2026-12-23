@@ -1,7 +1,7 @@
 {
   "name": "omni-frecuencias-holograficas",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Omni-Frecuencias Holográficas - Generador Holográfico y Red Mesh Multi-Medio",
   "author": "Alex Bordon Garrigos <alexbordongarrigos@gmail.com>",
   "type": "module",
@@ -27,29 +27,89 @@
     ],
     "mac": {
       "icon": "icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "category": "public.app-category.music",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "OmniFrequency usa el micrófono para el sensor acústico y las sesiones en vivo.",
+        "NSCameraUsageDescription": "OmniFrequency usa la cámara en las sesiones en vivo."
+      },
       "target": [
-        "dmg",
-        "zip"
-      ]
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "OmniFrequency-mac.${ext}"
     },
     "win": {
       "icon": "icon.png",
       "target": [
-        "nsis",
-        "portable"
-      ]
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "OmniFrequency-Windows.${ext}"
     },
     "linux": {
       "icon": "icon.png",
+      "category": "AudioVideo",
+      "maintainer": "StarSeed",
+      "artifactName": "OmniFrequency-${arch}.${ext}",
       "target": [
-        "AppImage",
-        "deb"
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
       ]
     },
     "publish": {
       "provider": "github",
       "owner": "alexbordongarrigos",
       "repo": "omnifrecuencias"
+    },
+    "dmg": {
+      "artifactName": "OmniFrequency.${ext}"
+    },
+    "nsis": {
+      "artifactName": "OmniFrequency-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "OmniFrequency-Windows-portable.${ext}"
     }
   },
   "dependencies": {
