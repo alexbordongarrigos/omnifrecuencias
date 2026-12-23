@@ -142,7 +142,7 @@ Las contribuciones siguen los principios de la Sociedad StarSeed: tecnología pa
 ## Ecosistema StarSeed
 
 - **[StarSeed OS](https://starseed-os.vercel.app)**: el sistema operativo social descentralizado. Omnifrecuencias también funciona **dentro** de StarSeed OS, en `/omnifrecuencias`. ([código](https://github.com/StarSeedSystem/starseed-system))
-- **[Audiomorphic](https://audiomorphic.vercel.app)**: convierte el sonido en geometría sagrada viva, con VR y AR. ([código](https://github.com/StarSeedSystem/Audiomorphic-AR-app))
+- **[Audiomorphic](https://audiomorphic.vercel.app)**: convierte el sonido en geometría sagrada viva, con VR y AR. ([código](https://github.com/alexbordongarrigos/Audiomorphic-AR-app))
 - **[Fundación StarSeed](https://linktr.ee/FundacionStarseed)**: comunidad y proyectos.
 
 <div align="center">

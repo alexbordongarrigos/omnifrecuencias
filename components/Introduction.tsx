@@ -881,7 +881,7 @@ const Introduction: React.FC<IntroductionProps> = ({
             </a>
 
             <a
-              href="https://github.com/StarSeedSystem/Audiomorphic-AR-app"
+              href="https://github.com/alexbordongarrigos/Audiomorphic-AR-app"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-2xl bg-purple-950/40 hover:bg-purple-500/20 border border-purple-400/35 hover:border-purple-300 text-sm font-bold text-purple-200 transition-all"
