@@ -1,7 +1,7 @@
 {
   "name": "omni-frecuencias-holograficas",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Omni-Frecuencias Holográficas - Generador Holográfico y Red Mesh Multi-Medio",
   "author": "Alex Bordon Garrigos <alexbordongarrigos@gmail.com>",
   "type": "module",

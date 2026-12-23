@@ -51,6 +51,40 @@ jobs:
             dist_electron/*.deb
             dist_electron/latest*.yml
 
+  probar:
+    needs: escritorio
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15-intel, de: macOS, archivo: OmniFrequency.dmg }
+          - { os: ubuntu-24.04-arm, de: Linux, archivo: OmniFrequency-arm64.AppImage }
+          - { os: ubuntu-latest, de: Linux, archivo: OmniFrequency.AppImage }
+          - { os: windows-latest, de: Windows, archivo: OmniFrequency-Setup.exe }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, package-manager-cache: false }
+      - uses: actions/download-artifact@v4
+        with: { name: '${{ matrix.de }}', path: prueba }
+      - name: Instalar y abrir
+        run: |
+          cp scripts/probar-escritorio.mjs package.json prueba/; cd prueba
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core >/dev/null) && cp -R /tmp/pw/node_modules .
+          F="${{ matrix.archivo }}"
+          case "$F" in
+            *.dmg) hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg "$F"; cp -R /tmp/dmg/OmniFrequency.app .
+                   node probar-escritorio.mjs "$PWD/OmniFrequency.app/Contents/MacOS/OmniFrequency" ;;
+            *.AppImage) chmod +x "$F"; "./$F" --appimage-extract >/dev/null
+                   command -v xvfb-run >/dev/null || exit 1
+                   xvfb-run -a node probar-escritorio.mjs squashfs-root/omni-frecuencias-holograficas ;;
+            *.exe) powershell -Command "Start-Process -Wait -FilePath './$F' -ArgumentList '/S'"
+                   X=$(ls -d "$LOCALAPPDATA"/Programs/*/OmniFrequency.exe | head -1); echo "$X"; node probar-escritorio.mjs "$X" ;;
+          esac
+
   android:
     runs-on: ubuntu-latest
     steps:
@@ -89,7 +123,7 @@ jobs:
 
   borrador:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [escritorio, android]
+    needs: [probar, android]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:

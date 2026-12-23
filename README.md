@@ -27,16 +27,16 @@ Funciona en el navegador sin instalar nada, se instala como app y forma parte de
 
 ## Descargas
 
-Versión actual: **v2.2.0** (22 de diciembre de 2026). Usa siempre **[la última versión](https://github.com/alexbordongarrigos/omnifrecuencias/releases/latest)** para no quedarte con un enlace viejo. Dentro de la app, el botón **Instalar Apps SO** detecta tu sistema y te ofrece el archivo adecuado.
+Versión actual: **v2.2.1** (23 de diciembre de 2026). Usa siempre **[la última versión](https://github.com/alexbordongarrigos/omnifrecuencias/releases/latest)** para no quedarte con un enlace viejo. Dentro de la app, el botón **Instalar Apps SO** detecta tu sistema y te ofrece el archivo adecuado.
 
 | Sistema | Archivo | Tamaño | Cómo instalar |
 |---|---|---|---|
-| macOS (Apple Silicon e Intel) | [`OmniFrequency.dmg`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency.dmg) | 211,3 MB | Abre el `.dmg` y arrastra OmniFrequency a Aplicaciones. |
-| macOS (zip) | [`OmniFrequency-mac.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency-mac.zip) | 204,5 MB | Descomprime y mueve la app a Aplicaciones. |
-| Windows 10/11 | [`OmniFrequency-Setup.exe`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency-Setup.exe) | 103,3 MB | Ejecuta el instalador y sigue los pasos. |
-| Windows (portátil) | [`OmniFrequency-Windows.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency-Windows.zip) | 142,9 MB | Descomprime y abre la app, sin instalar. |
-| Linux (x64) | [`OmniFrequency.AppImage`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency.AppImage) | 126,1 MB | `chmod +x OmniFrequency.AppImage` y ábrelo. |
-| Android | [`OmniFrequency.apk`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.0/OmniFrequency.apk) | 5,1 MB | Abre el APK y permite «instalar apps desconocidas» si te lo pide. |
+| macOS (Apple Silicon e Intel) | [`OmniFrequency.dmg`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.1/OmniFrequency.dmg) | 211,3 MB | Abre el `.dmg` y arrastra OmniFrequency a Aplicaciones. |
+| macOS (zip) | [`OmniFrequency-mac.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.1/OmniFrequency-mac.zip) | 204,5 MB | Descomprime y mueve la app a Aplicaciones. |
+| Windows 10/11 | [`OmniFrequency-Setup.exe`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.1/OmniFrequency-Setup.exe) | 103,3 MB | Ejecuta el instalador y sigue los pasos. |
+| Windows (portátil) | [`OmniFrequency-Windows.zip`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.1/OmniFrequency-Windows.zip) | 142,9 MB | Descomprime y abre la app, sin instalar. |
+| Linux (x64) | [`OmniFrequency.AppImage`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.1/OmniFrequency.AppImage) | 126,1 MB | `chmod +x OmniFrequency.AppImage` y ábrelo. |
+| Android | [`OmniFrequency.apk`](https://github.com/alexbordongarrigos/omnifrecuencias/releases/download/v2.2.1/OmniFrequency.apk) | 5,1 MB | Abre el APK y permite «instalar apps desconocidas» si te lo pide. |
 | iPhone / iPad | App web instalable | — | En Safari: **Compartir → Añadir a pantalla de inicio**. |
 | Cualquier navegador | [omnifrecuencias.vercel.app](https://omnifrecuencias.vercel.app) | — | Sin instalar nada; funciona también sin conexión una vez cargada. |
 

@@ -12,7 +12,7 @@ export interface AppReleaseInfo {
   htmlUrl: string;
 }
 
-export const CURRENT_APP_VERSION = '2.2.0';
+export const CURRENT_APP_VERSION = '2.2.1';
 const GITHUB_REPO = 'alexbordongarrigos/omnifrecuencias';
 
 class AutoUpdateService {
