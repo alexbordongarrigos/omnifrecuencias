@@ -15,13 +15,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-14, args: --mac, app: dist_electron/mac-universal/OmniFrequency.app/Contents/MacOS/OmniFrequency }
+          - { os: macos-latest, args: --mac, app: dist_electron/mac-universal/OmniFrequency.app/Contents/MacOS/OmniFrequency }
           - { os: windows-latest, args: --win, app: dist_electron/win-unpacked/OmniFrequency.exe }
           - { os: ubuntu-latest, args: --linux, app: dist_electron/linux-unpacked/omni-frecuencias-holograficas }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit
@@ -54,10 +54,10 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
       - run: npm run build
