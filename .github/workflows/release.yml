@@ -63,6 +63,24 @@ jobs:
       - run: npm run build
       - run: npx cap sync android
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleRelease --no-daemon
+      - name: Firma de prueba (solo para el emulador)
+        run: |
+          keytool -genkeypair -keystore /tmp/p.jks -storepass prueba -keypass prueba -alias p -dname CN=prueba -keyalg RSA -validity 2
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk /tmp/a.apk
+          "$BT/apksigner" sign --ks /tmp/p.jks --ks-pass pass:prueba /tmp/a.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Abrir la app en un Android virtual
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: bash scripts/probar-android.sh /tmp/a.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: Android-prueba, path: /tmp/prueba-android }
       - uses: actions/upload-artifact@v4
         with:
           name: Android-sin-firmar
